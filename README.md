@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# README — the what view (mutable); current state lives in progress.md, decisions in docs/journal.md
 
-## Getting Started
+notebook — a NotebookLM clone, hand-written. Sources go in; every chunk is embedded and stored; chat answers strictly from the sources with inline `[n]` anchors; the studio builds summary, faq and study-guide artifacts from the same context. MIT — built to be forked, line by line.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+cp .env.example .env.local   # fill OPENAI_API_KEY; leave TURSO_* empty for offline file: db
+pnpm install
+pnpm dev                     # http://localhost:3000
+pnpm test && pnpm typecheck  # the gate: both green before a commit lands
+pnpm db:generate             # after you edit src/core/schema.ts (migration SQL is committed)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## the dep ledger — each line earns its place, or it goes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+next 16 · app router, one framework for routes server actions and streaming
+react 19 · the UI grammar hrm looks for
+tailwind 4 · utility classes, no UI kit: the styling is hand-minimal on purpose
+ai (v7) · streamText, generateObject, embedMany, UIMessage stream protocol — the plumbing a chat product runs on
+@ai-sdk/react · useChat: owned conversational state
+@ai-sdk/openai · one provider adapter, any OpenAI-compatible endpoint via OPENAI_BASE_URL
+drizzle-orm + @libsql/client · one driver for `file:` and Turso; typed sqlite without a wrapper language
+zod · one env contract; empties fail at boot not at first chat
+vitest · the tests the core needs, none it doesn't
+drizzle-kit · migration SQL as committed artifacts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+rejected for now (return triggers in progress.md): tanstack, zustand, assistant-ui, nanoid, workspaces
 
-## Learn More
+## structure — one line per file
 
-To learn more about Next.js, take a look at the following resources:
+src/core · pure TypeScript, zero react/next imports; the reproducible unit tests point here
+  chunk.ts · sentence-boundary chunker, MAX 1200, no overlap, deterministic
+  cosine.ts · hand-rolled; identical to ai's but version-independent
+  search.ts · rank: nearest-first similarity sort
+  embed.ts · float32 pack/unpack + embedMany/embedText
+  schema.ts · notebooks, sources, chunks (F32_BLOB(1536))
+  db.ts · libsql client + drizzle + migrate-on-boot
+  ingest.ts · notebook/source storage, one atomic batch per source
+  chat.ts · retrieve + groundedContext (numbered slots)
+  studio.ts · artifact kinds + generateObject contract
+src/app · pages and routes; `dynamic = 'force-dynamic'` keeps builds hermetic
+  page.tsx · shelf: create and open notebooks
+  api/chat/route.ts · grounded stream: citations first, text second
+  api/studio/route.ts · artifacts from the same retrieve lane
+src/components/sources-pane chat-pane studio-pane · the three panes
+docs/journal.md · every decision, date, rejected path — append-only
+progress.md · where we are, frozen philosophies, next steps
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## the trait: reproducibility
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- identical input, identical chunks — same commit, same embeddings
+- migrations are zit-stamped SQL files, never random state
+- every commit is green: typecheck + tests pass; a person can `git checkout <any>` and it runs
+- one dep added is one ledger line + one journal entry, or no commit
