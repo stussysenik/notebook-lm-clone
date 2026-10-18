@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* why cacheComponents is off: no use-cache consumers exist yet, and its shell prerender runs page bodies at build time, demanding db/key — return trigger: first caching need (journal "hermetic build") */
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
