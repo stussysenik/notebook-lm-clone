@@ -1,5 +1,9 @@
 # journal — the why log (append-only); a changed mind is a new entry, the old stays
 
+## 2026-10-19 — ship: github + vercel preview, the stateless preview trade
+
+Prototyping closed; repo goes public. The vercel preview runs the demo lane with a deliberate trade: serverless filesystem is read-only outside /tmp, so the file lane points at /tmp/local.db via TURSO_DATABASE_URL — schema migrates per cold boot, seeded demo state dies with the instance (a couple of clicks to reseed). Durable preview state = a real turso env, deferred until the user wants it. Research views and mock shots stay in-tree so the repo explains itself.
+
 ## 2026-10-19 — research wedge: prompt-influence opened
 
 docs/research/prompt-influence.md declared as the research view. the classification called: behavioral interpretability (input attribution via black-box counterfactuals) + prompt controllability — NOT mechanistic (weights-side, closed models bar it; the ollama lane is the fork). the wedge: grounded chat's numbered slots make slot-ablation a one-function harness (src/core/ablate.ts, next slice on a yes); the headline experiment is citation faithfulness — the model's self-cited [n] vs the causally-measured [n]. demo lane first: deterministic, free.
