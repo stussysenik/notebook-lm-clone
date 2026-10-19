@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- mock: theme toggle — same geometry as the app, real tokens only; code moves after the yes -->
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #27272a; --muted: #71717a; --line: #e4e4e7;
+    --line-strong: #18181b; --hover: #f4f4f5; --chip-ink: #a1a1aa;
+  }
+  .dark {
+    --bg: #0a0a0a; --ink: #ededed; --muted: #a1a1aa; --line: #262626;
+    --line-strong: #fafafa; --hover: #18181b; --chip-ink: #52525b;
+  }
+  body { background: var(--bg); color: var(--ink); font: 13px ui-monospace, 'Geist Mono', monospace; margin: 0; }
+  header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+  header a { color: var(--chip-ink); text-decoration: none; }
+  .demo-tag { margin-left: auto; border: 1px dashed var(--chip-ink); color: var(--muted); font-size: 11px; padding: 1px 8px; }
+  main { display: flex; height: calc(100vh - 37px); }
+  aside, section { padding: 12px; }
+  .left { width: 240px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .right { width: 280px; border-left: 1px solid var(--line); }
+  .center { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  input, textarea { background: none; border: 0; outline: none; color: var(--ink); font: inherit; padding: 4px 0; border-bottom: 0; }
+  input::placeholder, textarea::placeholder { color: var(--chip-ink); }
+  .field { border: 1px solid var(--line); padding: 6px 8px; }
+  .btn-solid { background: var(--line-strong); color: var(--bg); border: 1px solid var(--line-strong); padding: 6px 12px; font: inherit; }
+  .btn-kind { border: 1px solid var(--line); padding: 4px 10px; font: inherit; margin-right: 4px; background: none; color: var(--ink); }
+  .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .row .del { color: var(--chip-ink); cursor: pointer; }
+  .msg-user { color: var(--muted); margin-bottom: 12px; }
+  .msg-ai { margin-bottom: 12px; line-height: 1.7; }
+  sup { color: var(--muted); margin: 0 2px; }
+  form.chat { display: flex; gap: 8px; border-top: 1px solid var(--line); padding: 10px 12px; }
+  .chat textarea { flex: 1; resize: none; height: 40px; }
+  h2, h3 { font-weight: 500; margin: 10px 0 4px; }
+  h3 { color: var(--muted); font-size: 12px; }
+  #toggle { position: fixed; top: 6px; right: 6px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; padding: 2px 10px; cursor: pointer; z-index: 9; }
+</style>
+</head>
+<body>
+<button id="toggle">dark</button>
+<script>
+  const want = new URLSearchParams(location.search).get('theme')
+  if (want) document.documentElement.classList.toggle('dark', want === 'dark')
+  else document.getElementById('toggle').onclick = () => {
+    const dark = document.documentElement.classList.toggle('dark')
+    document.getElementById('toggle').textContent = dark ? 'light' : 'dark'
+  }
+</script>
+<header>
+  <a href="#">←</a><span>sources | chat | studio</span>
+  <span class="demo-tag">demo</span>
+</header>
+<main>
+  <aside class="left">
+    <div class="field"><input placeholder="source title"></div>
+    <div class="field"><textarea placeholder="paste text to ground the notebook…"></textarea></div>
+    <button class="btn-solid">add source</button>
+    <div class="row"><span>how retrieval works</span><span class="del">×</span></div>
+    <div class="row"><span>on reproducibility</span><span class="del">×</span></div>
+  </aside>
+  <section class="center">
+    <p class="msg-user">how does the demo lane work?</p>
+    <article class="msg-ai">Answers are extracts of the exact chunks live mode would retrieve<sup title="the demo lane">[2]</sup>. The pipeline stays identical: chunk, embed, store, retrieve, cite<sup title="how retrieval works">[1]</sup>.</article>
+    <form class="chat">
+      <textarea placeholder="ask the sources…"></textarea>
+      <button class="btn-solid">send</button>
+    </form>
+  </section>
+  <aside class="right">
+    <button class="btn-kind">summary</button><button class="btn-kind">faq</button><button class="btn-kind">study-guide</button>
+    <h2>summary (extracted, demo mode)</h2>
+    <h3>1. retrieval 101</h3>
+    <p>chunks are embedded and ranked…</p>
+    <h3>2. the demo lane</h3>
+    <p>no key, real chunks…</p>
+  </aside>
+</main>
+</body>
+</html>

@@ -31,13 +31,13 @@ export function StudioPane({ notebookId, className }: { notebookId: string; clas
 
   return (
     <aside className={className}>
-      <div className="flex gap-1 border-b border-zinc-200 p-3">
+      <div className="flex gap-1 border-b border-line p-3">
         {KINDS.map((kind) => (
           <button
             key={kind}
             onClick={() => void build(kind)}
             disabled={busy !== null}
-            className="border border-zinc-300 px-2 py-1 hover:border-zinc-900 disabled:opacity-40"
+            className="border border-line px-2 py-1 hover:border-foreground disabled:opacity-40"
           >
             {busy === kind ? 'building…' : kind}
           </button>
@@ -50,13 +50,13 @@ export function StudioPane({ notebookId, className }: { notebookId: string; clas
             <h2 className="mb-2">{artifact.title}</h2>
             {artifact.sections.map((s, i) => (
               <section key={i} className="mb-3">
-                <h3 className="mb-1 text-zinc-500">{s.heading}</h3>
+                <h3 className="mb-1 text-muted">{s.heading}</h3>
                 <p className="whitespace-pre-wrap">{s.body}</p>
               </section>
             ))}
           </div>
         )}
-        {artifact === null && error === null && <p className="text-zinc-400">artifacts build from the sources</p>}
+        {artifact === null && error === null && <p className="text-chip">artifacts build from the sources</p>}
       </div>
     </aside>
   )

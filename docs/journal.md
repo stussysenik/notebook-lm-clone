@@ -1,5 +1,9 @@
 # journal — the why log (append-only); a changed mind is a new entry, the old stays
 
+## 2026-10-19 — theme: tokens not variants
+
+Light/dark is six semantic tokens declared once (`:root`) and re-declared under `html.dark`; components consume `bg-background/text-muted/border-line` class names and never branch on theme. Rejected `dark:` per-element variants (a variant at every call site forever) and prefers-only (unreadable in daytime, the user asked for a toggle). Toggle = one client button flipping the class on `<html>`, localStorage persisted, system preference default; tint script runs pre-paint in layout (no flash), `?theme=light|dark` links a pinned mode (also the only way headless chrome shoots light — its default preference is dark here, journal "theme: tokens not variants"). Screened: docs/mock/theme-toggle.html mock + real-app shelf shots; pixel-verified (255,255,255) vs (10,10,10).
+
 ## 2026-10-19 — demo lane: no key, extraction, not fakes
 
 No OPENAI_API_KEY is a supported mode, not an error: `aiMode()` returns live|demo; `embed.ts` is the one branch point for embeddings (deterministic 1536-bag-of-words hash projection), the chat route for generation, `generateArtifact` for the studio. The demo answer/artifact is an EXTRACT of the exact chunks live mode retrieves — nothing is faked; the full chunk→embed→store→retrieve→cite pipeline runs offline and lands in tests. Rejected canned fake-LLM strings (fakes the model, proves nothing) and DEMO=1 flag (implicit states beat no states only when terse; presence-of-key is already the truth). Known boundary: sources ingested in demo hold demo vectors; adding a key later means re-ingesting that notebook — vector spaces do not mix.

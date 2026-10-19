@@ -30,7 +30,7 @@ export function ChatPane({ notebookId, className }: { notebookId: string; classN
     <section className={className}>
       <div className="grow overflow-y-auto px-4 py-4 leading-relaxed">
         {chat.messages.map((m) => (
-          <article key={m.id} className={m.role === 'user' ? 'mb-4 text-zinc-500' : 'mb-4'}>
+          <article key={m.id} className={m.role === 'user' ? 'mb-4 text-muted' : 'mb-4'}>
             {m.parts
               .filter((p) => p.type === 'text')
               .map((p, i) => (
@@ -38,13 +38,13 @@ export function ChatPane({ notebookId, className }: { notebookId: string; classN
               ))}
           </article>
         ))}
-        {busy && <p className="animate-pulse text-zinc-400">…</p>}
+        {busy && <p className="animate-pulse text-chip">…</p>}
         {chat.error !== undefined && (
           <p className="text-xs text-red-600">{chat.error.message} <button onClick={() => chat.clearError()} className="underline">retry</button></p>
         )}
       </div>
       <form
-        className="flex gap-2 border-t border-zinc-200 p-3"
+        className="flex gap-2 border-t border-line p-3"
         onSubmit={(e) => {
           e.preventDefault()
           if (input.trim() === '' || busy) return
@@ -63,14 +63,14 @@ export function ChatPane({ notebookId, className }: { notebookId: string; classN
           }}
           rows={2}
           placeholder="ask the sources…"
-          className="grow resize-none bg-transparent outline-none placeholder:text-zinc-400"
+          className="grow resize-none bg-transparent outline-none placeholder:text-chip"
         />
         {busy ? (
-          <button type="button" onClick={() => chat.stop()} className="border border-zinc-300 px-3 hover:border-zinc-900">
+          <button type="button" onClick={() => chat.stop()} className="border border-line px-3 hover:border-foreground">
             stop
           </button>
         ) : (
-          <button type="submit" className="border border-zinc-900 bg-zinc-900 px-3 text-zinc-50 hover:bg-zinc-700">
+          <button type="submit" className="border border-line-strong bg-line-strong px-3 text-background hover:opacity-80">
             send
           </button>
         )}
@@ -89,7 +89,7 @@ function cite(text: string, citations: Citation[]): React.ReactNode[] {
     const cite = citations.find((c) => c.n === Number(at![1]))
     nodes.push(text.slice(from, at.index))
     nodes.push(
-      <sup key={at.index} title={cite?.title ?? ''} className="mx-0.5 cursor-default text-zinc-400">
+      <sup key={at.index} title={cite?.title ?? ''} className="mx-0.5 cursor-default text-chip">
         {at[0]}
       </sup>,
     )

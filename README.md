@@ -46,7 +46,7 @@ src/app · pages and routes; `dynamic = 'force-dynamic'` keeps builds hermetic
   page.tsx · shelf: create and open notebooks
   api/chat/route.ts · grounded stream: citations first, text second
   api/studio/route.ts · artifacts from the same retrieve lane
-src/components/sources-pane chat-pane studio-pane · the three panes
+src/components/sources-pane chat-pane studio-pane theme-toggle · the three panes + the theme toggle (6 semantic tokens, re-declared under html.dark)
 docs/journal.md · every decision, date, rejected path — append-only
 progress.md · where we are, frozen philosophies, next steps
 

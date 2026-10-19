@@ -5,6 +5,7 @@ import { connection } from 'next/server'
 import { DEMO_NOTEBOOK_TITLE, demoSeedSources } from '@/core/demo'
 import { createNotebook, ingestSource, listNotebooks } from '@/core/ingest'
 import { aiMode } from '@/core/env'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 // one server action, no api hop for a form-only create: the Next-native lane — journal "create via action"
 async function create(formData: FormData) {
@@ -29,11 +30,16 @@ export default async function NotebookShelf() {
   const books = await listNotebooks()
   const demo = aiMode() === 'demo'
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-6 py-16 font-mono text-sm text-zinc-800">
-      <h1 className="mb-1 text-lg">notebook</h1>
-      <p className="mb-8 text-zinc-500">a grounded notes clone, line by line</p>
+    <main className="mx-auto min-h-dvh max-w-xl px-6 py-16 font-mono text-sm text-foreground">
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="mb-1 text-lg">notebook</h1>
+          <p className="mb-8 text-muted">a grounded notes clone, line by line</p>
+        </div>
+        <ThemeToggle />
+      </div>
       {demo && (
-        <p className="mb-8 border border-dashed border-zinc-400 px-3 py-2 text-zinc-500">
+        <p className="mb-8 border border-dashed border-chip px-3 py-2 text-muted">
           demo mode — no OPENAI_API_KEY; answers are extracts from your sources, embeddings are a deterministic hash
         </p>
       )}
@@ -41,13 +47,13 @@ export default async function NotebookShelf() {
         <input
           name="title"
           placeholder="new notebook title"
-          className="w-full border border-zinc-300 bg-transparent px-3 py-2 font-mono outline-none focus:border-zinc-900"
+          className="w-full border border-line bg-transparent px-3 py-2 font-mono outline-none focus:border-foreground"
         />
-        <button type="submit" className="border border-zinc-900 bg-zinc-900 px-4 py-2 font-mono text-zinc-50 hover:bg-zinc-700">
+        <button type="submit" className="border border-line-strong bg-line-strong px-4 py-2 font-mono text-background hover:opacity-80">
           create
         </button>
         {demo && (
-          <button type="submit" formAction={seed} className="border border-zinc-400 px-4 py-2 font-mono text-zinc-600 hover:border-zinc-900">
+          <button type="submit" formAction={seed} className="border border-chip px-4 py-2 font-mono text-muted hover:border-foreground">
             seed demo
           </button>
         )}
@@ -55,7 +61,7 @@ export default async function NotebookShelf() {
       <ul className="space-y-1">
         {books.map((b) => (
           <li key={b.id}>
-            <Link href={`/n/${b.id}`} className="block border-l-2 border-transparent px-2 py-1 hover:border-zinc-900 hover:bg-zinc-100">
+            <Link href={`/n/${b.id}`} className="block border-l-2 border-transparent px-2 py-1 hover:border-foreground hover:bg-hover">
               {b.title}
             </Link>
           </li>

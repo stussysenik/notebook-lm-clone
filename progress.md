@@ -9,9 +9,9 @@
 
 # now
 
-- shipped: scaffold, core, routes and panes, doc modes, demo lane — v1 proven offline end to end
+- shipped: scaffold, core, routes and panes, doc modes, demo lane, light/dark tokens + toggle
 - done in flight: typecheck green, tests 12/12 green on chunk/cosine/rank/demo-projection
-- next: push to github; first run with a real key if you have one
+- next: REA product teardown on NotebookLM (browser lane live here); push to github; first run with a real key
 
 # NEXT (v2 candidates, not promises)
 

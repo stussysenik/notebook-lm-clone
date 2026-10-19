@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
+/* six semantic tokens; html.dark re-declares them — components never branch on theme, mock at docs/mock/theme-toggle.html (journal "theme: tokens not variants") */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #27272a;
+  --muted: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #18181b;
+  --hover: #f4f4f5;
+  --chip: #a1a1aa;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --muted: #a1a1aa;
+  --line: #262626;
+  --line-strong: #fafafa;
+  --hover: #18181b;
+  --chip: #52525b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hover: var(--hover);
+  --color-chip: var(--chip);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {

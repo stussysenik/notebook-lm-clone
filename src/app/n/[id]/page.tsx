@@ -7,6 +7,7 @@ import { aiMode } from '@/core/env'
 import { ChatPane } from '@/components/chat-pane'
 import { SourcesPane } from '@/components/sources-pane'
 import { StudioPane } from '@/components/studio-pane'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function Workspace({ params }: { params: Promise<{ id: string }> }) {
   await connection()
@@ -16,18 +17,21 @@ export default async function Workspace({ params }: { params: Promise<{ id: stri
   const books = await listSources(id)
 
   return (
-    <div className="flex h-dvh flex-col font-mono text-sm text-zinc-800">
-      <header className="flex items-center gap-3 border-b border-zinc-200 px-4 py-2">
-        <Link href="/" className="text-zinc-400 hover:text-zinc-900">
+    <div className="flex h-dvh flex-col font-mono text-sm text-foreground">
+      <header className="flex items-center gap-3 border-b border-line px-4 py-2">
+        <Link href="/" className="text-chip hover:text-foreground">
           ←
         </Link>
         <span className="truncate">sources | chat | studio</span>
-        {aiMode() === 'demo' && <span className="ml-auto border border-dashed border-zinc-400 px-2 py-0.5 text-xs text-zinc-500">demo</span>}
+        {aiMode() === 'demo' && <span className="border border-dashed border-chip px-2 py-0.5 text-xs text-muted">demo</span>}
+        <div className="ml-auto">
+          <ThemeToggle />
+        </div>
       </header>
       <main className="flex min-h-0 grow">
-        <SourcesPane notebookId={id} sources={books} className="hidden w-64 shrink-0 border-r border-zinc-200 md:flex md:flex-col" />
+        <SourcesPane notebookId={id} sources={books} className="hidden w-64 shrink-0 border-r border-line md:flex md:flex-col" />
         <ChatPane notebookId={id} className="flex min-w-0 grow flex-col" />
-        <StudioPane notebookId={id} className="hidden w-72 shrink-0 border-l border-zinc-200 lg:flex lg:flex-col" />
+        <StudioPane notebookId={id} className="hidden w-72 shrink-0 border-l border-line lg:flex lg:flex-col" />
       </main>
     </div>
   )
