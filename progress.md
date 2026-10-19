@@ -9,9 +9,9 @@
 
 # now
 
-- shipped: scaffold, lang core, db core, r+g+st routes and panes, doc modes — v1 complete
-- done in flight: typecheck green, tests 8/8 green on chunk/cosine/rank
-- next: smoke run with a real key; then push to github
+- shipped: scaffold, core, routes and panes, doc modes, demo lane — v1 proven offline end to end
+- done in flight: typecheck green, tests 12/12 green on chunk/cosine/rank/demo-projection
+- next: push to github; first run with a real key if you have one
 
 # NEXT (v2 candidates, not promises)
 

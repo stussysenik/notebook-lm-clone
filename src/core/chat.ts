@@ -9,6 +9,7 @@ export type Retrieved = { content: string; sourceTitle: string; similarity: numb
 
 // why JS scan over native F32 search: notebook scale is thousands of rows, a scan is portable across file:/Turso and the core stays offline-reproducible — journal "vector search in core"
 export async function retrieve(notebookId: string, query: string, topK: number): Promise<Retrieved[]> {
+  // one branch point: embed.ts decides live vs demo projection — retrieve never learns the lane
   const vector = await embedText(query)
   const rows = await (await db())
     .select({ embedding: chunks.embedding, content: chunks.content, sourceTitle: sources.title })

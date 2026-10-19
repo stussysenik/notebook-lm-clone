@@ -1,5 +1,9 @@
 # journal — the why log (append-only); a changed mind is a new entry, the old stays
 
+## 2026-10-19 — demo lane: no key, extraction, not fakes
+
+No OPENAI_API_KEY is a supported mode, not an error: `aiMode()` returns live|demo; `embed.ts` is the one branch point for embeddings (deterministic 1536-bag-of-words hash projection), the chat route for generation, `generateArtifact` for the studio. The demo answer/artifact is an EXTRACT of the exact chunks live mode retrieves — nothing is faked; the full chunk→embed→store→retrieve→cite pipeline runs offline and lands in tests. Rejected canned fake-LLM strings (fakes the model, proves nothing) and DEMO=1 flag (implicit states beat no states only when terse; presence-of-key is already the truth). Known boundary: sources ingested in demo hold demo vectors; adding a key later means re-ingesting that notebook — vector spaces do not mix.
+
 ## 2026-10-19 — stack: next + react + sqlite lane
 
 Chose Next.js + React + Tailwind over Nuxt and Svelte: hiring signal first, repo second. `ai` v7 + `@ai-sdk/openai` chosen over assistant-ui: assistant-ui is a generator on top of the ai sdk; the repo's thesis is hand-written lines, and inline citations fight its runtime more than they help. TanStack, Zustand, nanoid, pnpm workspaces all rejected — no named signal yet; each has a return-trigger journaled above in progress.
@@ -27,6 +31,14 @@ The stream writes `{ type: 'data-sources', citations }` before any text: anchors
 ## 2026-10-19 — doc modes: immutable by default
 
 README and progress are the views, journal is the log; undeclared docs default to append-only. Enforced first by convention, later by branch rules.
+
+## 2026-10-19 — build hermeticity: lazy two-contract env
+
+`next build` collects modules without running them; a module-level zod parse demanded keys for a build that serves nothing. Env splits into `dbEnv()` (keyless — the shelf and d may serve without an account) and `aiEnv()` (keys at first AI call). cacheComponents off: no use-cache consumers yet, and its shell prerender executes page bodies at build time demanding db/key — return trigger: first caching need. Request-time pages use `await connection()`, the Next-16 idiom, instead of the removed `dynamic` segment config.
+
+## 2026-10-19 — migrate gate + local db lane
+
+libsql opens a missing directory as SQLITE_CANTOPEN; db.ts mkdirs the file: dir itself (the repo ships no data/). `migrate()` returns a promise and a fire-and-forget call raced the first query with "no such table"; db() became an awaited one-shot gate.
 
 ## 2026-10-19 — chat history and message persistence cut from v1
 

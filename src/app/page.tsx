@@ -2,7 +2,9 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { connection } from 'next/server'
 
-import { createNotebook, listNotebooks } from '@/core/ingest'
+import { DEMO_NOTEBOOK_TITLE, demoSeedSources } from '@/core/demo'
+import { createNotebook, ingestSource, listNotebooks } from '@/core/ingest'
+import { aiMode } from '@/core/env'
 
 // one server action, no api hop for a form-only create: the Next-native lane — journal "create via action"
 async function create(formData: FormData) {
@@ -12,13 +14,29 @@ async function create(formData: FormData) {
   redirect(`/n/${id}`)
 }
 
+// why a seed action: the demo lane proves itself with one click, no key, no fixture files (journal "demo lane")
+async function seed() {
+  'use server'
+  const id = await createNotebook(DEMO_NOTEBOOK_TITLE)
+  for (const source of demoSeedSources) {
+    await ingestSource(id, source.title, source.content)
+  }
+  redirect(`/n/${id}`)
+}
+
 export default async function NotebookShelf() {
   await connection()
   const books = await listNotebooks()
+  const demo = aiMode() === 'demo'
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-6 py-16 font-mono text-sm text-zinc-800">
       <h1 className="mb-1 text-lg">notebook</h1>
       <p className="mb-8 text-zinc-500">a grounded notes clone, line by line</p>
+      {demo && (
+        <p className="mb-8 border border-dashed border-zinc-400 px-3 py-2 text-zinc-500">
+          demo mode — no OPENAI_API_KEY; answers are extracts from your sources, embeddings are a deterministic hash
+        </p>
+      )}
       <form action={create} className="mb-10 flex gap-2">
         <input
           name="title"
@@ -28,6 +46,11 @@ export default async function NotebookShelf() {
         <button type="submit" className="border border-zinc-900 bg-zinc-900 px-4 py-2 font-mono text-zinc-50 hover:bg-zinc-700">
           create
         </button>
+        {demo && (
+          <button type="submit" formAction={seed} className="border border-zinc-400 px-4 py-2 font-mono text-zinc-600 hover:border-zinc-900">
+            seed demo
+          </button>
+        )}
       </form>
       <ul className="space-y-1">
         {books.map((b) => (

@@ -9,7 +9,8 @@ import {
 } from 'ai'
 
 import { groundedContext, retrieve } from '@/core/chat'
-import { aiEnv } from '@/core/env'
+import { demoAnswer } from '@/core/demo'
+import { aiEnv, aiMode } from '@/core/env'
 import { sourcesData, type AppUIMessage } from '@/lib/ui'
 
 const GROUNDED = [
@@ -29,6 +30,17 @@ export async function POST(request: Request) {
   const messages = await validateUIMessages<AppUIMessage>({ messages: payload.messages, dataSchemas: { sources: sourcesData } })
   const question = lastUserText(messages)
   const recall = question === '' ? [] : await retrieve(payload.notebookId, question, 4)
+
+  // why the branch lives here: the stream contract is identical both lanes — citations first, then text (journal "demo lane")
+  if (aiMode() === 'demo') {
+    const stream = createUIMessageStream<AppUIMessage>({
+      execute: ({ writer }) => {
+        writer.write({ type: 'data-sources', data: { citations: recall.map((r, i) => ({ n: i + 1, title: r.sourceTitle })) } })
+        writer.write({ type: 'text-delta', id: 'demo-answer', delta: demoAnswer(question, recall.map((r, i) => ({ n: i + 1, content: r.content, sourceTitle: r.sourceTitle }))) })
+      },
+    })
+    return createUIMessageStreamResponse({ stream })
+  }
 
   const result = streamText({
     model: openai(aiEnv().CHAT_MODEL),

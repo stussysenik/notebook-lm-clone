@@ -26,6 +26,7 @@ export async function ingestSource(notebookId: string, title: string, content: s
       sql: 'insert into sources (id, notebook_id, title, content) values (?, ?, ?, ?)',
       args: [sourceId, notebookId, title, content],
     },
+    // why JSON.stringify into vector32(): json text casts to f32 in one write path, both lanes share it — journal "demo lane"
     ...parts.map((part, i) => ({
       sql: 'insert into chunks (id, notebook_id, source_id, ord, content, embedding) values (?, ?, ?, ?, ?, vector32(?))',
       args: [crypto.randomUUID(), notebookId, sourceId, i, part, JSON.stringify(vectors[i])],

@@ -5,10 +5,14 @@ notebook — a NotebookLM clone, hand-written. Sources go in; every chunk is emb
 ```
 cp .env.example .env.local   # fill OPENAI_API_KEY; leave TURSO_* empty for offline file: db
 pnpm install
-pnpm dev                     # http://localhost:3000
+pnpm dev                     # http://localhost:3000 — no key? click "seed demo": the whole loop runs offline
 pnpm test && pnpm typecheck  # the gate: both green before a commit lands
 pnpm db:generate             # after you edit src/core/schema.ts (migration SQL is committed)
 ```
+
+## demo lane — the whole product, zero keys
+
+No key in `.env.local`? The app runs anyway: embeddings become a deterministic hash projection, streamed answers and studio artifacts become extracts of the actually-retrieved chunks — nothing faked, citations still trace to real stored chunks. The lane exists to keep the repo provable offline: seed the demo notebook ("seed demo" button on the shelf), chat, build artifacts, all without an account. Live and demo share one storage contract; vector spaces do not mix, so re-ingest after adding a key (journal: "demo lane").
 
 ## the dep ledger — each line earns its place, or it goes
 
@@ -31,7 +35,8 @@ src/core · pure TypeScript, zero react/next imports; the reproducible unit test
   chunk.ts · sentence-boundary chunker, MAX 1200, no overlap, deterministic
   cosine.ts · hand-rolled; identical to ai's but version-independent
   search.ts · rank: nearest-first similarity sort
-  embed.ts · float32 pack/unpack + embedMany/embedText
+  embed.ts · float32 pack/unpack + the one live/demo embedding branch
+  demo.ts · hash projector, seed texts, extractive answer/artifact builders
   schema.ts · notebooks, sources, chunks (F32_BLOB(1536))
   db.ts · libsql client + drizzle + migrate-on-boot
   ingest.ts · notebook/source storage, one atomic batch per source

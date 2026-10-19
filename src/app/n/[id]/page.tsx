@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { connection } from 'next/server'
 
 import { listSources, notebookExists } from '@/core/ingest'
+import { aiMode } from '@/core/env'
 import { ChatPane } from '@/components/chat-pane'
 import { SourcesPane } from '@/components/sources-pane'
 import { StudioPane } from '@/components/studio-pane'
@@ -10,6 +11,7 @@ import { StudioPane } from '@/components/studio-pane'
 export default async function Workspace({ params }: { params: Promise<{ id: string }> }) {
   await connection()
   const { id } = await params
+  await connection()
   if ((await notebookExists(id)) === false) notFound()
   const books = await listSources(id)
 
@@ -20,6 +22,7 @@ export default async function Workspace({ params }: { params: Promise<{ id: stri
           ←
         </Link>
         <span className="truncate">sources | chat | studio</span>
+        {aiMode() === 'demo' && <span className="ml-auto border border-dashed border-zinc-400 px-2 py-0.5 text-xs text-zinc-500">demo</span>}
       </header>
       <main className="flex min-h-0 grow">
         <SourcesPane notebookId={id} sources={books} className="hidden w-64 shrink-0 border-r border-zinc-200 md:flex md:flex-col" />

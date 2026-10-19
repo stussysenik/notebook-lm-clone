@@ -1,7 +1,8 @@
 import { openai } from '@ai-sdk/openai'
 import { embed, embedMany } from 'ai'
 
-import { aiEnv } from './env'
+import { hashEmbed } from './demo'
+import { aiEnv, aiMode } from './env'
 
 export function embeddingModel() {
   return openai.textEmbeddingModel(aiEnv().EMBEDDING_MODEL)
@@ -22,11 +23,18 @@ export async function embedValues(values: string[]): Promise<number[][]> {
   if (values.some((v) => v.trim() === '')) {
     throw new Error('embedValues rejects empty values')
   }
+  // why one branch: live embeds in batch; demo projects deterministically — the storage contract below never knows (journal "demo lane")
+  if (aiMode() === 'demo') {
+    return values.map(hashEmbed)
+  }
   const { embeddings } = await embedMany({ model: embeddingModel(), values })
   return embeddings
 }
 
 export async function embedText(text: string): Promise<number[]> {
+  if (aiMode() === 'demo') {
+    return hashEmbed(text)
+  }
   const trimmed = text.trim()
   const { embedding } = await embed({ model: embeddingModel(), value: trimmed === '' ? ' ' : trimmed })
   return embedding
