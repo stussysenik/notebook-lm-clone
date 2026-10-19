@@ -1,5 +1,9 @@
 # journal — the why log (append-only); a changed mind is a new entry, the old stays
 
+## 2026-10-19 — research wedge: prompt-influence opened
+
+docs/research/prompt-influence.md declared as the research view. the classification called: behavioral interpretability (input attribution via black-box counterfactuals) + prompt controllability — NOT mechanistic (weights-side, closed models bar it; the ollama lane is the fork). the wedge: grounded chat's numbered slots make slot-ablation a one-function harness (src/core/ablate.ts, next slice on a yes); the headline experiment is citation faithfulness — the model's self-cited [n] vs the causally-measured [n]. demo lane first: deterministic, free.
+
 ## 2026-10-19 — theme: tokens not variants
 
 Light/dark is six semantic tokens declared once (`:root`) and re-declared under `html.dark`; components consume `bg-background/text-muted/border-line` class names and never branch on theme. Rejected `dark:` per-element variants (a variant at every call site forever) and prefers-only (unreadable in daytime, the user asked for a toggle). Toggle = one client button flipping the class on `<html>`, localStorage persisted, system preference default; tint script runs pre-paint in layout (no flash), `?theme=light|dark` links a pinned mode (also the only way headless chrome shoots light — its default preference is dark here, journal "theme: tokens not variants"). Screened: docs/mock/theme-toggle.html mock + real-app shelf shots; pixel-verified (255,255,255) vs (10,10,10).
