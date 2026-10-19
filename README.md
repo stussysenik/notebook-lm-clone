@@ -2,6 +2,9 @@
 
 notebook — a NotebookLM clone, hand-written. Sources go in; every chunk is embedded and stored; chat answers strictly from the sources with inline `[n]` anchors; the studio builds summary, faq and study-guide artifacts from the same context. MIT — built to be forked, line by line.
 
+- live: <https://notebook-lm-clone-senik.vercel.app> — demo mode, fresh state per cold boot
+- repo: <https://github.com/stussysenik/notebook-lm-clone>
+
 ```
 cp .env.example .env.local   # fill OPENAI_API_KEY; leave TURSO_* empty for offline file: db
 pnpm install

@@ -13,7 +13,7 @@
 - shipped: grounded chat with [n] citations, sources, studio (summary/faq/study-guide), demo lane offline end-to-end, light/dark toggle, four-role docs, research view (docs/research/prompt-influence.md)
 - gates: pnpm typecheck ✓, pnpm test 12/12 ✓, build hermetic (no key) ✓, no-key smoke ✓
 - live: vercel preview below (demo mode; state is ephemeral on serverless — turso env makes it durable)
-- PREVIEW_URL
+- live: https://notebook-lm-clone-senik.vercel.app (demo mode; state is ephemeral on serverless — turso env makes it durable)
 
 # next (v2 candidates, not promises — waiting for the next brief)
 

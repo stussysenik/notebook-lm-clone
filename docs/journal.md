@@ -1,5 +1,13 @@
 # journal — the why log (append-only); a changed mind is a new entry, the old stays
 
+## 2026-10-19 — ship: vercel preview, three deployment lessons
+
+repo public at github.com/stussysenik/notebook-lm-clone. The cloud loop verified end to end on the live url (create → ingest → chat stream with [n]. three lessons, return triggers for every future deploy:
+1. deployment protection: hobby projects wall apps behind a vercel sso redirect by default — patched off via REST (PATCH /v9/projects, ssoProtection: null); return trigger: any new project's links return "Redirecting..." on the first curl.
+2. libsql demands the file: scheme: TURSO_DATABASE_URL='/tmp/local.db' failed with URL_INVALID — the value must be file:/tmp/local.db. return trigger: URL_INVALID in the function logs.
+3. the drizzle migrations folder is invisible to next's file tracer: migrate() reads ./drizzle as a runtime string, function bundles shipped without it ("Can't find meta/_journal.json") — fixed with outputFileTracingIncludes keyed per route. return trigger: meta/_journal.json missing on any deploy.
+state trade stands from the earlier entry: demo state is /tmp-ephemeral, a turso env makes it durable when needed.
+
 ## 2026-10-19 — ship: github + vercel preview, the stateless preview trade
 
 Prototyping closed; repo goes public. The vercel preview runs the demo lane with a deliberate trade: serverless filesystem is read-only outside /tmp, so the file lane points at /tmp/local.db via TURSO_DATABASE_URL — schema migrates per cold boot, seeded demo state dies with the instance (a couple of clicks to reseed). Durable preview state = a real turso env, deferred until the user wants it. Research views and mock shots stay in-tree so the repo explains itself.
